@@ -181,6 +181,9 @@ CURLMcode Curl_mntfy_dispatch_all(struct Curl_multi *multi)
 {
   struct Curl_mapi_guard guard;
 
+  if(!multi)
+    return CURLM_BAD_FUNCTION_ARGUMENT;
+
   CURL_CBAPI_MULTI_START(&guard, multi, multi_ntfy_cb);
 
   while(multi->ntfy.head && !multi->ntfy.failure) {
