@@ -126,8 +126,9 @@ static bool eapi_in_event_cb(struct Curl_easy *data)
     size_t i;
     for(i = multi->callstack.count; i; --i) {
       if(multi->callstack.calls[i - 1].api_fn >= CURL_CBAPI_FN_START) {
-        Curl_cbapi_fn fn = multi->callstack.calls[i - 1].api_fn;
-        if(cbapi_fn_props[fn - CURL_CBAPI_FN_START].is_event_cb)
+        Curl_cbapi_fn fn = (Curl_cbapi_fn)multi->callstack.calls[i - 1].api_fn;
+        if((fn < CURL_CBAPI_FN_LAST) &&
+           cbapi_fn_props[fn - CURL_CBAPI_FN_START].is_event_cb)
           return TRUE;
       }
     }
