@@ -227,7 +227,7 @@ size_t Curl_llist_count(const struct Curl_llist *list)
 {
   DEBUGASSERT(list);
   DEBUGASSERT(list->_init == LLISTINIT);
-  return list->_size;
+  return list ? list->_size : 0;
 }
 
 /* Curl_node_elem() returns the custom data from a Curl_llist_node */
