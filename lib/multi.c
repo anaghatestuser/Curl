@@ -3524,6 +3524,7 @@ static void multi_timeout(struct Curl_multi *multi,
   VERBOSE(struct Curl_easy *data = NULL);
 
   if(multi->dead) {
+    *expire_time = tv_zero;
     *timeout_ms = 0;
     return;
   }
@@ -3599,7 +3600,7 @@ CURLMcode curl_multi_timeout(CURLM *m,
  */
 CURLMcode Curl_update_timer(struct Curl_multi *multi)
 {
-  struct curltime expire_ts;
+  struct curltime expire_ts = { 0, 0 };
   long timeout_ms;
   int rc;
   bool set_value = FALSE;
