@@ -200,7 +200,7 @@ bool Curl_eapi_enter(struct Curl_eapi_guard *guard,
     if(data->callstack.count) {
 #ifdef CURLVERBOSE
       DEBUGF(curl_mfprintf(stderr,
-        "EAPI guard: calling %u with call to %u ongoing\n", fn,
+        "EAPI guard: calling %u with call to %u ongoing\n", (uint16_t)fn,
         data->callstack.calls[data->callstack.count-1].eapi_fn));
 #endif
       result = CURLE_RECURSIVE_API_CALL;
@@ -208,8 +208,9 @@ bool Curl_eapi_enter(struct Curl_eapi_guard *guard,
     }
     if(data->multi && data->multi->callstack.count) {
 #ifdef CURLVERBOSE
+
       DEBUGF(curl_mfprintf(stderr,
-        "EAPI guard: calling %u with multi call to %u ongoing\n", fn,
+        "EAPI guard: calling %u with multi call to %u ongoing\n", (uint16_t)fn,
         data->multi->callstack.calls[data->multi->callstack.count-1].api_fn));
 #endif
       result = CURLE_RECURSIVE_API_CALL;
@@ -220,7 +221,8 @@ bool Curl_eapi_enter(struct Curl_eapi_guard *guard,
     /* Not allowed to be invoked while an event cb is ongoing */
 #ifdef CURLVERBOSE
       DEBUGF(curl_mfprintf(stderr,
-        "EAPI guard: calling %u while event callback ongoing\n", fn));
+        "EAPI guard: calling %u while event callback ongoing\n",
+        (uint16_t)fn));
 #endif
     result = CURLE_RECURSIVE_API_CALL;
     goto out;
@@ -296,7 +298,7 @@ bool Curl_mapi_enter(struct Curl_mapi_guard *guard,
   else if(!fn_props->recurse && multi->callstack.count) {
 #ifdef CURLVERBOSE
       DEBUGF(curl_mfprintf(stderr,
-        "MAPI guard: calling %u with call to %u ongoing\n", fn,
+        "MAPI guard: calling %u with call to %u ongoing\n", (uint16_t)fn,
         multi->callstack.calls[multi->callstack.count-1].api_fn));
 #endif
     mresult = CURLM_RECURSIVE_API_CALL;
