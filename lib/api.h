@@ -155,8 +155,10 @@ bool Curl_eapi_enter(struct Curl_eapi_guard *guard,
                      CURLcode *presult);
 void Curl_eapi_leave(struct Curl_eapi_guard *guard);
 
+/* Curl_eapi_enter() checks for curl being NULL, but windows compiler
+ * analyzers do not realize this. *sigh* */
 #define CURL_EAPI_ENTER(g, curl, fn, r) \
-  Curl_eapi_enter((g), (curl), CURL_EAPI_FN_##fn, (r))
+  Curl_eapi_enter((g), (curl), CURL_EAPI_FN_##fn, (r)) && (curl)
 #define CURL_EAPI_LEAVE(g) \
   Curl_eapi_leave(g)
 
@@ -185,8 +187,10 @@ bool Curl_mapi_enter(struct Curl_mapi_guard *guard,
                      CURLMcode *pmresult);
 void Curl_mapi_leave(struct Curl_mapi_guard *guard);
 
+/* Curl_mapi_enter() checks for m being NULL, but windows compiler
+ * analyzers do not realize this. *sigh* */
 #define CURL_MAPI_ENTER(g, m, fn, r) \
-  Curl_mapi_enter((g), (m), CURL_MAPI_FN_##fn, (r))
+  Curl_mapi_enter((g), (m), CURL_MAPI_FN_##fn, (r)) && (m)
 #define CURL_MAPI_LEAVE(g) \
   Curl_mapi_leave(g)
 
