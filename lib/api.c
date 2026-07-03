@@ -88,7 +88,8 @@ struct Curl_cbapi_fn_props {
   BIT(is_event_cb);     /* is a multi event processing callback */
 };
 
-static const struct Curl_cbapi_fn_props cbapi_fn_props[CURL_CBAPI_FN_LAST] = {
+static const struct Curl_cbapi_fn_props
+cbapi_fn_props[CURL_CBAPI_FN_LAST - CURL_CBAPI_FN_START] = {
   { CURL_CBAPI_FN_easy_chunk_bgn,             0 },
   { CURL_CBAPI_FN_easy_chunk_end,             0 },
   { CURL_CBAPI_FN_easy_closesocket,           0 },
