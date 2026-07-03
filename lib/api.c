@@ -226,7 +226,7 @@ bool Curl_eapi_enter(struct Curl_eapi_guard *guard,
 
   /* all fine, add to data's callstack */
   depth = data->callstack.count;
-  data->callstack.count = depth + 1;
+  data->callstack.count = (uint16_t)(depth + 1);
   data->callstack.calls[depth].eapi_fn = (uint16_t)fn;
   data->callstack.calls[depth].condition = 0;
   guard->depth = depth;
@@ -303,7 +303,7 @@ bool Curl_mapi_enter(struct Curl_mapi_guard *guard,
 
   /* all fine, add to data's callstack */
   depth = multi->callstack.count;
-  multi->callstack.count = depth + 1;
+  multi->callstack.count = (uint16_t)(depth + 1);
   multi->callstack.calls[depth].api_fn = (uint16_t)fn;
   multi->callstack.calls[depth].condition = 0;
   guard->depth = depth;
@@ -374,7 +374,7 @@ void Curl_cbapi_enter(struct Curl_mapi_guard *guard,
 
   /* all fine, add to data's callstack */
   depth = multi->callstack.count;
-  multi->callstack.count = depth + 1;
+  multi->callstack.count = (uint16_t)(depth + 1);
   multi->callstack.calls[depth].api_fn = (uint16_t)fn;
   multi->callstack.calls[depth].condition = 0;
   guard->depth = depth;
