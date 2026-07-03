@@ -23,6 +23,7 @@
  * SPDX-License-Identifier: curl
  *
  ***************************************************************************/
+#include "api.h"
 #include "llist.h"
 #include "hash.h"
 #include "conncache.h"
@@ -44,10 +45,6 @@ struct Curl_message {
   /* the 'CURLMsg' is the part that is visible to the external user */
   struct CURLMsg extmsg;
 };
-
-#define IN_CALLBACK_NO                0
-#define IN_CALLBACK_YES               1
-#define IN_CALLBACK_FORBID_EASY_PAUSE 2
 
 /* NOTE: if you add a state here, add the name to the statenames[] array
  * in curl_trc.c as well!
@@ -84,7 +81,8 @@ typedef enum {
 /* This is the struct known as CURLM on the outside */
 struct Curl_multi {
   /* First a simple identifier to easier detect if a user mix up
-     this multi handle with an easy handle. Set this to CURL_MULTI_HANDLE. */
+     this multi handle with an easy handle.
+     Set this to CURLMULTI_MAGIC_NUMBER. */
   unsigned int magic;
 
   unsigned int xfers_alive; /* amount of added transfers that have
@@ -92,6 +90,9 @@ struct Curl_multi {
   unsigned int xfers_really_alive; /* amount of added transfers that have
                                passed INIT state but are not COMPLETE yet */
   curl_off_t xfers_total_ever; /* total of added transfers, ever. */
+
+  struct Curl_mapi_stack callstack; /* multi api calls ongoing */
+
   struct uint32_tbl xfers; /* transfers added to this multi */
   /* Each transfer's mid may be present in at most one of these */
   struct uint32_bset process; /* transfer being processed */
@@ -183,11 +184,9 @@ struct Curl_multi {
 #endif
   uint32_t last_pending_mid; /* mid of last pending transfer rescheduled */
   uint32_t last_resolv_id; /* id of the last DNS resolve operation */
-  uint8_t in_callback;     /* conditions for executing in callbacks */
   BIT(ipv6_works);
   BIT(multiplexing);           /* multiplexing wanted */
   BIT(recheckstate);           /* see Curl_multi_connchanged */
-  BIT(in_ntfy_callback);       /* true while dispatching notifications */
 #ifdef USE_OPENSSL
   BIT(ssl_seeded);
 #endif
