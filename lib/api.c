@@ -239,7 +239,7 @@ bool Curl_eapi_enter(struct Curl_eapi_guard *guard,
 out:
   if(presult)
     *presult = result;
-  return guard->entered;
+  return (bool)guard->entered;
 }
 
 void Curl_eapi_leave(struct Curl_eapi_guard *guard)
@@ -316,7 +316,7 @@ bool Curl_mapi_enter(struct Curl_mapi_guard *guard,
 out:
   if(pmresult)
     *pmresult = mresult;
-  return guard->entered;
+  return (bool)guard->entered;
 }
 
 void Curl_mapi_leave(struct Curl_mapi_guard *guard)
