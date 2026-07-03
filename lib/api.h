@@ -92,7 +92,7 @@ typedef enum {
   CURL_MAPI_FN_multi_timeout,
   CURL_MAPI_FN_multi_wait,
   CURL_MAPI_FN_multi_waitfds,
-  CURL_MAPI_FN_LAST,
+  CURL_MAPI_FN_LAST
 } Curl_mapi_fn;
 
 #define CURL_CBAPI_FN_START        (16 * 1024)
@@ -127,7 +127,7 @@ typedef enum {
   CURL_CBAPI_FN_multi_socket_cb,
   CURL_CBAPI_FN_multi_timer_cb,
 
-  CURL_CBAPI_FN_LAST,
+  CURL_CBAPI_FN_LAST
 } Curl_cbapi_fn;
 
 
